@@ -4,6 +4,8 @@ Ranking de servidores da Comissão Nacional de Energia Nuclear (CNEN) com
 viagens internacionais autorizadas, extraído de despachos publicados no
 Diário Oficial da União (DOU).
 
+**Dashboard publicado:** https://joaogirota.github.io/cnen-viagens-exterior/
+
 ## Uso rápido
 
 ```bash
@@ -17,7 +19,8 @@ python -m viagens_cnen.gerar_dashboard      # gera dist/dashboard.html
 ```
 
 O dashboard gerado em `dist/dashboard.html` é publicado manualmente como
-Artifact — não há atualização automática agendada. O dashboard tem filtros
+Artifact e também como GitHub Pages (`docs/index.html`) — não há
+atualização automática agendada. O dashboard tem filtros
 combináveis de nome, intervalo de data (data de ida), destino (busca
 parcial, sem diferenciar maiúsculas/acentos) e ônus (todos/com/sem), que
 recalculam ranking, indicadores e gráficos em tempo real no navegador.
