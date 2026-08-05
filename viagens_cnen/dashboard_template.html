@@ -1,4 +1,4 @@
-<title>Viagens internacionais autorizadas — CNEN</title>
+<title>Viagens de servidores — CNEN</title>
 <style>
   @font-face {
     font-family: 'Newsreader';
@@ -20,6 +20,8 @@
     --accent: #7d5814;
     --accent-soft: #f1e3c6;
     --accent-bar: #93691a;
+    --good: #1f7a4d;
+    --good-soft: #dcefe3;
     --shadow: 0 1px 2px rgba(23, 27, 33, 0.05), 0 10px 28px -16px rgba(23, 27, 33, 0.22);
   }
 
@@ -36,6 +38,8 @@
       --accent: #e0ab4c;
       --accent-soft: rgba(224, 171, 76, 0.14);
       --accent-bar: #dba847;
+      --good: #4cbf85;
+      --good-soft: rgba(76, 191, 133, 0.14);
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -16px rgba(0, 0, 0, 0.6);
     }
   }
@@ -51,6 +55,8 @@
     --accent: #e0ab4c;
     --accent-soft: rgba(224, 171, 76, 0.14);
     --accent-bar: #dba847;
+    --good: #4cbf85;
+    --good-soft: rgba(76, 191, 133, 0.14);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -16px rgba(0, 0, 0, 0.6);
   }
   :root[data-theme="light"] {
@@ -65,6 +71,8 @@
     --accent: #7d5814;
     --accent-soft: #f1e3c6;
     --accent-bar: #93691a;
+    --good: #1f7a4d;
+    --good-soft: #dcefe3;
     --shadow: 0 1px 2px rgba(23, 27, 33, 0.05), 0 10px 28px -16px rgba(23, 27, 33, 0.22);
   }
 
@@ -108,17 +116,10 @@
   header.masthead {
     border-bottom: 3px double var(--line-strong);
     padding-bottom: 1.25rem;
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 1rem;
-  }
-  .masthead-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    flex-wrap: wrap;
   }
   h1 {
     margin: 0.35rem 0 0;
@@ -129,7 +130,7 @@
   }
   .subtitle {
     margin: 0.6rem 0 0;
-    max-width: 62ch;
+    max-width: 66ch;
     color: var(--ink-2);
     font-size: 1rem;
   }
@@ -141,6 +142,46 @@
     color: var(--ink-3);
   }
   .dateline b { color: var(--ink-2); font-weight: 600; }
+
+  /* ---------- tabs ---------- */
+  .tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .tab {
+    all: unset;
+    cursor: pointer;
+    padding: 0.7rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-3);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  .tab .tab-sub {
+    display: block;
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: var(--ink-3);
+    margin-top: 0.1rem;
+  }
+
+  .painel { display: none; }
+  .painel.ativo { display: block; }
+  .painel-fonte {
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+    margin: -0.5rem 0 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+  }
+  .painel-fonte b { color: var(--ink-2); font-weight: 600; }
 
   /* ---------- stat tiles ---------- */
   .stats {
@@ -154,22 +195,23 @@
     margin-bottom: 2.25rem;
     box-shadow: var(--shadow);
   }
+  .stats.stats-5 { grid-template-columns: repeat(5, 1fr); }
   .stat {
     background: var(--card);
     padding: 1.15rem 1.25rem;
   }
   .stat .eyebrow { display: block; margin-bottom: 0.5rem; }
   .stat .value {
-    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-size: clamp(1.3rem, 2.2vw, 1.9rem);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
   .stat .value .unit {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 500;
     color: var(--ink-3);
-    margin-left: 0.25rem;
+    margin-left: 0.2rem;
   }
 
   /* ---------- section headers ---------- */
@@ -356,6 +398,16 @@
     padding: 0.05rem 0.4rem;
     white-space: nowrap;
   }
+  .tipo-tag {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    border-radius: 5px;
+    padding: 0.05rem 0.45rem;
+    white-space: nowrap;
+    display: inline-block;
+  }
+  .tipo-tag.internacional { color: var(--accent); background: var(--accent-soft); }
+  .tipo-tag.nacional { color: var(--good); background: var(--good-soft); }
 
   .empty-state {
     padding: 2.5rem;
@@ -487,6 +539,7 @@
   @media (max-width: 780px) {
     footer .cols { grid-template-columns: 1fr; }
     .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats.stats-5 { grid-template-columns: repeat(2, 1fr); }
   }
   footer p { margin: 0 0 0.7rem; }
   footer code {
@@ -504,112 +557,223 @@
 
 <div class="page">
   <header class="masthead">
-    <div class="masthead-top">
-      <div>
-        <span class="eyebrow">Dados abertos · Diário Oficial da União</span>
-        <h1 class="serif">Viagens internacionais autorizadas &mdash; CNEN</h1>
-        <p class="subtitle">Ranking de servidores da Comissão Nacional de Energia Nuclear com afastamento do país autorizado e publicado em despacho no Diário Oficial da União.</p>
-      </div>
+    <div>
+      <span class="eyebrow">Dados abertos · Governo Federal</span>
+      <h1 class="serif">Viagens de servidores &mdash; CNEN</h1>
+      <p class="subtitle">Rankings de servidores da Comissão Nacional de Energia Nuclear em viagens a serviço, a partir de duas fontes públicas oficiais independentes: o Diário Oficial da União e o Portal da Transparência.</p>
     </div>
     <div class="dateline">
-      <span><b>Fonte:</b> Diário Oficial da União (in.gov.br)</span>
-      <span><b>Período:</b> <span id="dl-periodo">—</span></span>
       <span><b>Atualizado em:</b> __GERADO_EM__</span>
       <span><b>Método:</b> raspagem manual, sob demanda</span>
     </div>
   </header>
 
-  <div class="stats" id="stats"></div>
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab" id="tab-dou" role="tab" aria-selected="true" aria-controls="painel-dou">
+      Diário Oficial
+      <span class="tab-sub">Só internacional · com motivo e processo SEI</span>
+    </button>
+    <button type="button" class="tab" id="tab-portal" role="tab" aria-selected="false" aria-controls="painel-portal">
+      Portal da Transparência
+      <span class="tab-sub">Nacional + internacional · com valores</span>
+    </button>
+  </div>
 
-  <section id="sec-ranking">
-    <div class="section-head">
-      <div>
-        <h2 class="serif">Ranking de servidores</h2>
-        <p>Clique numa linha para ver as viagens individuais. Clique num cabeçalho para ordenar. Os filtros consideram a data de ida, o destino e o ônus de cada viagem, e são combináveis entre si.</p>
-      </div>
-      <div class="controls">
-        <div class="filtro-datas">
-          <label for="data-inicio">De</label>
-          <input type="date" id="data-inicio" aria-label="Viagens a partir desta data (data de ida)">
-          <label for="data-fim">até</label>
-          <input type="date" id="data-fim" aria-label="Viagens até esta data (data de ida)">
+  <!-- ================= PAINEL DOU ================= -->
+  <div class="painel ativo" id="painel-dou" role="tabpanel" aria-labelledby="tab-dou">
+    <p class="painel-fonte">
+      <span><b>Fonte:</b> Diário Oficial da União (in.gov.br)</span>
+      <span><b>Período:</b> <span id="dou-dl-periodo">—</span></span>
+    </p>
+
+    <div class="stats" id="dou-stats"></div>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2 class="serif">Ranking de servidores</h2>
+          <p>Clique numa linha para ver as viagens individuais. Clique num cabeçalho para ordenar. Os filtros consideram a data de ida, o destino e o ônus de cada viagem, e são combináveis entre si.</p>
         </div>
-        <input type="search" id="busca" placeholder="Buscar por nome…" aria-label="Buscar servidor por nome">
-        <input type="search" id="busca-destino" placeholder="Buscar por destino…" aria-label="Buscar por destino da viagem">
-        <select id="filtro-onus" aria-label="Filtrar por ônus da viagem">
-          <option value="">Ônus: todos</option>
-          <option value="com">Com ônus</option>
-          <option value="sem">Sem ônus</option>
-        </select>
-        <button type="button" id="limpar-filtros" class="btn-limpar">Limpar filtros</button>
+        <div class="controls">
+          <div class="filtro-datas">
+            <label for="dou-data-inicio">De</label>
+            <input type="date" id="dou-data-inicio" aria-label="Viagens a partir desta data (data de ida)">
+            <label for="dou-data-fim">até</label>
+            <input type="date" id="dou-data-fim" aria-label="Viagens até esta data (data de ida)">
+          </div>
+          <input type="search" id="dou-busca" placeholder="Buscar por nome…" aria-label="Buscar servidor por nome">
+          <input type="search" id="dou-busca-destino" placeholder="Buscar por destino…" aria-label="Buscar por destino da viagem">
+          <select id="dou-filtro-onus" aria-label="Filtrar por ônus da viagem">
+            <option value="">Ônus: todos</option>
+            <option value="com">Com ônus</option>
+            <option value="sem">Sem ônus</option>
+          </select>
+          <button type="button" id="dou-limpar-filtros" class="btn-limpar">Limpar filtros</button>
+        </div>
       </div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th></th>
-            <th data-key="nome"><button>Servidor <span class="arrow">▾</span></button></th>
-            <th class="num" data-key="n_viagens" data-active data-dir="desc"><button>Viagens <span class="arrow">▾</span></button></th>
-            <th class="num" data-key="dias_total"><button>Dias no exterior <span class="arrow">▾</span></button></th>
-            <th data-key="ultima_viagem"><button>Última viagem <span class="arrow">▾</span></button></th>
-            <th>Destinos</th>
-          </tr>
-        </thead>
-        <tbody id="tbody"></tbody>
-      </table>
-      <div class="empty-state" id="empty" style="display:none">Nenhum servidor encontrado para os filtros aplicados.</div>
-    </div>
-  </section>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th data-key="nome"><button>Servidor <span class="arrow">▾</span></button></th>
+              <th class="num" data-key="n_viagens" data-active data-dir="desc"><button>Viagens <span class="arrow">▾</span></button></th>
+              <th class="num" data-key="dias_total"><button>Dias no exterior <span class="arrow">▾</span></button></th>
+              <th data-key="ultima_viagem"><button>Última viagem <span class="arrow">▾</span></button></th>
+              <th>Destinos</th>
+            </tr>
+          </thead>
+          <tbody id="dou-tbody"></tbody>
+        </table>
+        <div class="empty-state" id="dou-empty" style="display:none">Nenhum servidor encontrado para os filtros aplicados.</div>
+      </div>
+    </section>
 
-  <section id="sec-charts">
-    <div class="section-head">
-      <div>
-        <h2 class="serif">Panorama geral</h2>
-        <p>Destinos mais frequentes e volume de viagens ao longo do tempo.</p>
+    <section>
+      <div class="section-head">
+        <div>
+          <h2 class="serif">Panorama geral</h2>
+          <p>Destinos mais frequentes e volume de viagens ao longo do tempo.</p>
+        </div>
       </div>
-    </div>
-    <div class="chart-grid">
-      <div class="chart-card">
-        <h3>Destinos mais frequentes</h3>
-        <p class="chart-note">Contagem de viagens por cidade/país de destino declarado no despacho.</p>
-        <div id="chart-destinos"></div>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>Destinos mais frequentes</h3>
+          <p class="chart-note">Contagem de viagens por cidade/país de destino declarado no despacho.</p>
+          <div id="dou-chart-destinos"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Viagens por ano</h3>
+          <p class="chart-note">Número de viagens com início de afastamento em cada ano.</p>
+          <div class="vbars" id="dou-chart-anos"></div>
+        </div>
       </div>
-      <div class="chart-card">
-        <h3>Viagens por ano</h3>
-        <p class="chart-note">Número de viagens com início de afastamento em cada ano.</p>
-        <div class="vbars" id="chart-anos"></div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    <h2 class="serif">Como esses dados foram obtidos</h2>
-    <div class="cols">
-      <div>
-        <p><strong>Fonte.</strong> Busca pública do Diário Oficial da União em <code>in.gov.br</code>, restrita a atos que mencionam a Comissão Nacional de Energia Nuclear.</p>
-        <p>As autorizações não saem como &ldquo;Portaria CNEN&rdquo;: são despachos publicados sob o título &ldquo;Afastamento do País autorizado&hellip;&rdquo;, assinados pelo ministério supervisor (até 2024) ou pelo Presidente da CNEN (a partir da delegação dada pela Portaria MCTI nº 8.760/2024).</p>
+    <footer>
+      <h2 class="serif">Como esses dados foram obtidos</h2>
+      <div class="cols">
+        <div>
+          <p><strong>Fonte.</strong> Busca pública do Diário Oficial da União em <code>in.gov.br</code>, restrita a atos que mencionam a Comissão Nacional de Energia Nuclear.</p>
+          <p>As autorizações não saem como &ldquo;Portaria CNEN&rdquo;: são despachos publicados sob o título &ldquo;Afastamento do País autorizado&hellip;&rdquo;, assinados pelo ministério supervisor (até 2024) ou pelo Presidente da CNEN (a partir da delegação dada pela Portaria MCTI nº 8.760/2024).</p>
+        </div>
+        <div>
+          <p><strong>Extração.</strong> Cada despacho lista um ou mais servidores; nome, cargo, destino, período, ônus e processo SEI são extraídos por padrão de texto (regex) a partir do corpo oficial do ato.</p>
+          <p>Despachos de cancelamento (&ldquo;tornar sem efeito&hellip;&rdquo;) são excluídos do ranking.</p>
+        </div>
+        <div>
+          <p><strong>Limitações conhecidas.</strong> Destino é o texto bruto do despacho (sem normalizar nome de país). Cobertura de período/processo acima de 98% no histórico validado.</p>
+          <p>Só cobre viagens internacionais — viagens nacionais não são autorizadas por despacho no DOU. Ver aba &ldquo;Portal da Transparência&rdquo; para o panorama nacional + internacional.</p>
+        </div>
       </div>
-      <div>
-        <p><strong>Extração.</strong> Cada despacho lista um ou mais servidores; nome, cargo, destino, período, ônus e processo SEI são extraídos por padrão de texto (regex) a partir do corpo oficial do ato.</p>
-        <p>Despachos de cancelamento (&ldquo;tornar sem efeito&hellip;&rdquo;) são excluídos do ranking.</p>
+    </footer>
+  </div>
+
+  <!-- ================= PAINEL PORTAL DA TRANSPARENCIA ================= -->
+  <div class="painel" id="painel-portal" role="tabpanel" aria-labelledby="tab-portal">
+    <p class="painel-fonte">
+      <span><b>Fonte:</b> Portal da Transparência — download de dados (portaldatransparencia.gov.br)</span>
+      <span><b>Período:</b> <span id="portal-dl-periodo">—</span></span>
+    </p>
+
+    <div class="stats stats-5" id="portal-stats"></div>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2 class="serif">Ranking de servidores</h2>
+          <p>Clique numa linha para ver as viagens individuais. Clique num cabeçalho para ordenar. Os filtros consideram a data de ida, o destino e o tipo (nacional/internacional) de cada viagem, e são combináveis entre si.</p>
+        </div>
+        <div class="controls">
+          <div class="filtro-datas">
+            <label for="portal-data-inicio">De</label>
+            <input type="date" id="portal-data-inicio" aria-label="Viagens a partir desta data (data de ida)">
+            <label for="portal-data-fim">até</label>
+            <input type="date" id="portal-data-fim" aria-label="Viagens até esta data (data de ida)">
+          </div>
+          <input type="search" id="portal-busca" placeholder="Buscar por nome…" aria-label="Buscar servidor por nome">
+          <input type="search" id="portal-busca-destino" placeholder="Buscar por destino…" aria-label="Buscar por destino da viagem">
+          <select id="portal-filtro-tipo" aria-label="Filtrar por tipo de viagem">
+            <option value="">Tipo: todos</option>
+            <option value="Nacional">Nacional</option>
+            <option value="Internacional">Internacional</option>
+          </select>
+          <button type="button" id="portal-limpar-filtros" class="btn-limpar">Limpar filtros</button>
+        </div>
       </div>
-      <div>
-        <p><strong>Limitações conhecidas.</strong> Destino é o texto bruto do despacho (sem normalizar nome de país). Cobertura de período/processo acima de 98% no histórico validado; um erro de digitação pontual no DOU original pode deixar 1 registro sem data.</p>
-        <p>Atualização é manual (sob demanda), não há raspagem automática agendada.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th data-key="nome"><button>Servidor <span class="arrow">▾</span></button></th>
+              <th class="num" data-key="n_viagens" data-active data-dir="desc"><button>Viagens <span class="arrow">▾</span></button></th>
+              <th class="num" data-key="n_internacionais"><button>Intl. <span class="arrow">▾</span></button></th>
+              <th class="num" data-key="dias_total"><button>Dias <span class="arrow">▾</span></button></th>
+              <th class="num" data-key="valor_total"><button>Valor total <span class="arrow">▾</span></button></th>
+              <th data-key="ultima_viagem"><button>Última viagem <span class="arrow">▾</span></button></th>
+              <th>Destinos</th>
+            </tr>
+          </thead>
+          <tbody id="portal-tbody"></tbody>
+        </table>
+        <div class="empty-state" id="portal-empty" style="display:none">Nenhum servidor encontrado para os filtros aplicados.</div>
       </div>
-    </div>
-  </footer>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2 class="serif">Panorama geral</h2>
+          <p>Destinos mais frequentes e volume de viagens ao longo do tempo (nacionais + internacionais).</p>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>Destinos mais frequentes</h3>
+          <p class="chart-note">Contagem de viagens por cidade/UF ou cidade/país de destino.</p>
+          <div id="portal-chart-destinos"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Viagens por ano</h3>
+          <p class="chart-note">Número de viagens com início de afastamento em cada ano.</p>
+          <div class="vbars" id="portal-chart-anos"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <h2 class="serif">Como esses dados foram obtidos</h2>
+      <div class="cols">
+        <div>
+          <p><strong>Fonte.</strong> Download em massa (CSV, público, sem necessidade de chave de API) do Portal da Transparência, filtrado para viagens cujo órgão solicitante é a Comissão Nacional de Energia Nuclear.</p>
+          <p>Cobre viagens <strong>nacionais e internacionais</strong>, diferente da aba DOU (só internacionais) — é o mesmo processo de diárias e passagens (PCDP) que gera pagamento ao servidor, então cobre um universo mais amplo de deslocamentos a serviço.</p>
+        </div>
+        <div>
+          <p><strong>Extração.</strong> Nome, cargo, período, valores e motivo vêm do arquivo &ldquo;Viagem&rdquo;; destino e a classificação Nacional/Internacional vêm do arquivo &ldquo;Trecho&rdquo; (uma linha por trecho de ida/volta/escala — internacional se algum trecho tiver país de destino diferente de Brasil).</p>
+        </div>
+        <div>
+          <p><strong>Limitações conhecidas.</strong> Valores mostrados (diárias + passagens + outros gastos) refletem o que estava lançado no momento da extração do arquivo pela CGU — viagens muito recentes podem ainda não ter todos os valores lançados.</p>
+          <p>Atualização é manual (sob demanda), não há raspagem automática agendada.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
 </div>
 
 <div id="tooltip"></div>
 
-<script id="ranking-data" type="application/json">__DATA_JSON__</script>
+<script id="ranking-data-dou" type="application/json">__DATA_JSON__</script>
+<script id="ranking-data-portal" type="application/json">__DATA_PORTAL_JSON__</script>
 <script>
 (function () {
   "use strict";
-  var DATA = JSON.parse(document.getElementById("ranking-data").textContent);
+
+  // ========================================================================
+  // Utilidades compartilhadas pelos dois painéis (DOU e Portal)
+  // ========================================================================
   var fmtInt = new Intl.NumberFormat("pt-BR");
+  var fmtMoeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
   function fmtDate(iso) {
     if (!iso) return "—";
@@ -617,10 +781,10 @@
     return p[2] + "/" + p[1] + "/" + p[0];
   }
 
-  function fmtAnoRange(resumo) {
-    if (!resumo.periodo_de || !resumo.periodo_ate) return "—";
-    var a1 = resumo.periodo_de.slice(0, 4);
-    var a2 = resumo.periodo_ate.slice(0, 4);
+  function fmtAnoRange(periodoDe, periodoAte) {
+    if (!periodoDe || !periodoAte) return "—";
+    var a1 = periodoDe.slice(0, 4);
+    var a2 = periodoAte.slice(0, 4);
     return a1 === a2 ? a1 : a1 + "–" + a2;
   }
 
@@ -628,11 +792,6 @@
     return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   }
 
-  // ---------- dateline period (fixo — cobertura total da base, não do filtro) ----------
-  document.getElementById("dl-periodo").textContent =
-    fmtDate(DATA.resumo.periodo_de) + " – " + fmtDate(DATA.resumo.periodo_ate);
-
-  // ---------- tooltip ----------
   var tooltip = document.getElementById("tooltip");
   function showTooltip(el, text) {
     var r = el.getBoundingClientRect();
@@ -643,95 +802,79 @@
   }
   function hideTooltip() { tooltip.classList.remove("show"); }
 
-  // ---------- filtros ao nível de viagem (data, destino, ônus) ----------
-  var dataInicioInput = document.getElementById("data-inicio");
-  var dataFimInput = document.getElementById("data-fim");
-  var buscaDestinoInput = document.getElementById("busca-destino");
-  var filtroOnusSelect = document.getElementById("filtro-onus");
-  if (DATA.resumo.periodo_de) dataInicioInput.min = DATA.resumo.periodo_de;
-  if (DATA.resumo.periodo_ate) dataInicioInput.max = DATA.resumo.periodo_ate;
-  if (DATA.resumo.periodo_de) dataFimInput.min = DATA.resumo.periodo_de;
-  if (DATA.resumo.periodo_ate) dataFimInput.max = DATA.resumo.periodo_ate;
-
-  // Classifica o texto bruto de ônus ("com ônus limitado", "com ônus para
-  // a CNEN", "com ônus para CNEN", "com ônus", "sem ônus" — os únicos 6
-  // valores existentes na base, incluindo null) em só duas categorias.
-  // Regra: olha a PRIMEIRA PALAVRA do texto ("com"/"sem"), não a string
-  // inteira — assim qualquer variante futura de "com ônus <o que for>"
-  // continua caindo em "com" sem precisar listar cada frase específica.
-  // Registros sem ônus informado (null) não casam com nenhuma das duas
-  // categorias — só aparecem quando o filtro está em "todos".
-  function classificaOnus(onusBruto) {
-    if (!onusBruto) return null;
-    var primeiraPalavra = onusBruto.trim().toLowerCase().split(/\s+/)[0];
-    if (primeiraPalavra === "sem") return "sem";
-    if (primeiraPalavra === "com") return "com";
-    return null;
-  }
-
-  function filtrarViagens(viagens, filtros) {
-    var termoDestino = filtros.destino ? norm(filtros.destino) : "";
-    return viagens.filter(function (v) {
-      // Formato do input de data (YYYY-MM-DD) e de v.data_ida sao ambos
-      // ISO, entao comparacao de string equivale a comparacao de data —
-      // sem precisar de Date() nem se preocupar com fuso horario.
-      if (filtros.inicio || filtros.fim) {
-        if (!v.data_ida) return false;
-        if (filtros.inicio && v.data_ida < filtros.inicio) return false;
-        if (filtros.fim && v.data_ida > filtros.fim) return false;
-      }
-      if (termoDestino) {
-        if (!v.destino || norm(v.destino).indexOf(termoDestino) === -1) return false;
-      }
-      if (filtros.onus) {
-        if (classificaOnus(v.onus) !== filtros.onus) return false;
-      }
-      return true;
+  function renderStatTiles(containerEl, tiles) {
+    containerEl.innerHTML = "";
+    tiles.forEach(function (s) {
+      var div = document.createElement("div");
+      div.className = "stat";
+      div.innerHTML = '<span class="eyebrow">' + s[0] + '</span>' +
+        '<span class="value serif mono">' + s[1] + (s[2] ? ' <span class="unit">' + s[2] + '</span>' : '') + '</span>';
+      containerEl.appendChild(div);
     });
   }
 
-  // ---------- agregações recalculadas a partir das viagens filtradas ----------
-  function agregarPorPessoa(viagens) {
-    var porPessoa = {};
-    viagens.forEach(function (v) {
-      (porPessoa[v.nome] = porPessoa[v.nome] || []).push(v);
-    });
-    var linhas = Object.keys(porPessoa).map(function (nome) {
-      var vs = porPessoa[nome];
-      var datas = vs.map(function (v) { return v.data_ida; }).filter(Boolean).sort();
-      var destinos = [];
-      vs.forEach(function (v) {
-        if (v.destino && destinos.indexOf(v.destino) === -1) destinos.push(v.destino);
+  function renderChartDestinos(containerEl, topDestinos, totalViagens) {
+    containerEl.innerHTML = "";
+    if (!topDestinos.length) {
+      containerEl.innerHTML = '<p class="chart-note">Sem viagens para os filtros aplicados.</p>';
+      return;
+    }
+    var maxDest = Math.max.apply(null, topDestinos.map(function (d) { return d.n_viagens; }));
+    topDestinos.forEach(function (d) {
+      var row = document.createElement("div");
+      row.className = "hbar-row";
+      row.innerHTML =
+        '<span class="hbar-label" title="' + d.destino + '">' + d.destino + "</span>" +
+        '<span class="hbar-track"><span class="hbar-fill"></span></span>' +
+        '<span class="hbar-value mono">' + d.n_viagens + "</span>";
+      containerEl.appendChild(row);
+      var fill = row.querySelector(".hbar-fill");
+      var track = row.querySelector(".hbar-track");
+      requestAnimationFrame(function () {
+        fill.style.width = (d.n_viagens / maxDest * 100) + "%";
       });
-      var dias = 0;
-      vs.forEach(function (v) { dias += (v.dias || 0); });
-      return {
-        nome: nome,
-        n_viagens: vs.length,
-        dias_total: dias,
-        primeira_viagem: datas.length ? datas[0] : null,
-        ultima_viagem: datas.length ? datas[datas.length - 1] : null,
-        destinos: destinos.join("||")
-      };
+      track.addEventListener("mouseenter", function () {
+        var pct = totalViagens ? ((d.n_viagens / totalViagens) * 100).toFixed(1) : "0.0";
+        showTooltip(track, d.n_viagens + " viagens (" + pct + "% do total exibido)");
+      });
+      track.addEventListener("mouseleave", hideTooltip);
     });
-    linhas.sort(function (a, b) {
-      return b.n_viagens - a.n_viagens || b.dias_total - a.dias_total;
-    });
-    return linhas;
   }
 
-  function calcularResumo(viagens) {
-    var datas = viagens.map(function (v) { return v.data_ida; }).filter(Boolean).sort();
-    var pessoas = {};
-    var totalDias = 0;
-    viagens.forEach(function (v) { pessoas[v.nome] = true; totalDias += (v.dias || 0); });
-    return {
-      total_viagens: viagens.length,
-      total_pessoas: Object.keys(pessoas).length,
-      total_dias: totalDias,
-      periodo_de: datas.length ? datas[0] : null,
-      periodo_ate: datas.length ? datas[datas.length - 1] : null
-    };
+  function renderChartAnos(containerEl, porAno) {
+    containerEl.innerHTML = "";
+    var anos = Object.keys(porAno).sort();
+    if (!anos.length) {
+      containerEl.innerHTML = '<p class="chart-note">Sem viagens para os filtros aplicados.</p>';
+      return;
+    }
+    var maxAno = Math.max.apply(null, anos.map(function (a) { return porAno[a]; }));
+    anos.forEach(function (a) {
+      var col = document.createElement("div");
+      col.className = "vbar-col";
+      col.innerHTML = '<div class="vbar"></div><span class="vbar-label mono">' + a.slice(2) + "</span>";
+      containerEl.appendChild(col);
+      var bar = col.querySelector(".vbar");
+      requestAnimationFrame(function () {
+        bar.style.height = (porAno[a] / maxAno * 100) + "%";
+      });
+      col.addEventListener("mouseenter", function () { showTooltip(bar, porAno[a] + " viagens em " + a); });
+      col.addEventListener("mouseleave", hideTooltip);
+    });
+  }
+
+  function destChips(destinosStr) {
+    if (!destinosStr) return "—";
+    var lista = destinosStr.split("||").filter(function (d) { return d.trim(); });
+    var uniq = [];
+    lista.forEach(function (d) { if (uniq.indexOf(d) === -1) uniq.push(d); });
+    var shown = uniq.slice(0, 3).map(function (d) {
+      return '<span class="chip">' + d + '</span>';
+    }).join("");
+    if (uniq.length > 3) {
+      shown += '<span class="chip more">+' + (uniq.length - 3) + '</span>';
+    }
+    return shown;
   }
 
   function calcularTopDestinos(viagens, limit) {
@@ -755,139 +898,7 @@
     return porAno;
   }
 
-  // ---------- stat tiles ----------
-  var statsEl = document.getElementById("stats");
-  function renderStats(resumo) {
-    statsEl.innerHTML = "";
-    var stats = [
-      ["Viagens autorizadas", fmtInt.format(resumo.total_viagens), ""],
-      ["Servidores distintos", fmtInt.format(resumo.total_pessoas), ""],
-      ["Dias no exterior", fmtInt.format(resumo.total_dias), "dias, total"],
-      ["Período exibido", fmtAnoRange(resumo), ""]
-    ];
-    stats.forEach(function (s) {
-      var div = document.createElement("div");
-      div.className = "stat";
-      div.innerHTML = '<span class="eyebrow">' + s[0] + '</span>' +
-        '<span class="value serif mono">' + s[1] + (s[2] ? ' <span class="unit">' + s[2] + '</span>' : '') + '</span>';
-      statsEl.appendChild(div);
-    });
-  }
-
-  // ---------- charts (recriados a cada filtro) ----------
-  var destinosEl = document.getElementById("chart-destinos");
-  function renderChartDestinos(topDestinos, totalViagens) {
-    destinosEl.innerHTML = "";
-    if (!topDestinos.length) {
-      destinosEl.innerHTML = '<p class="chart-note">Sem viagens para os filtros aplicados.</p>';
-      return;
-    }
-    var maxDest = Math.max.apply(null, topDestinos.map(function (d) { return d.n_viagens; }));
-    topDestinos.forEach(function (d) {
-      var row = document.createElement("div");
-      row.className = "hbar-row";
-      row.innerHTML =
-        '<span class="hbar-label" title="' + d.destino + '">' + d.destino + "</span>" +
-        '<span class="hbar-track"><span class="hbar-fill"></span></span>' +
-        '<span class="hbar-value mono">' + d.n_viagens + "</span>";
-      destinosEl.appendChild(row);
-      var fill = row.querySelector(".hbar-fill");
-      var track = row.querySelector(".hbar-track");
-      requestAnimationFrame(function () {
-        fill.style.width = (d.n_viagens / maxDest * 100) + "%";
-      });
-      track.addEventListener("mouseenter", function () {
-        var pct = totalViagens ? ((d.n_viagens / totalViagens) * 100).toFixed(1) : "0.0";
-        showTooltip(track, d.n_viagens + " viagens (" + pct + "% do total exibido)");
-      });
-      track.addEventListener("mouseleave", hideTooltip);
-    });
-  }
-
-  var anosEl = document.getElementById("chart-anos");
-  function renderChartAnos(porAno) {
-    anosEl.innerHTML = "";
-    var anos = Object.keys(porAno).sort();
-    if (!anos.length) {
-      anosEl.innerHTML = '<p class="chart-note">Sem viagens para os filtros aplicados.</p>';
-      return;
-    }
-    var maxAno = Math.max.apply(null, anos.map(function (a) { return porAno[a]; }));
-    anos.forEach(function (a) {
-      var col = document.createElement("div");
-      col.className = "vbar-col";
-      col.innerHTML = '<div class="vbar"></div><span class="vbar-label mono">' + a.slice(2) + "</span>";
-      anosEl.appendChild(col);
-      var bar = col.querySelector(".vbar");
-      requestAnimationFrame(function () {
-        bar.style.height = (porAno[a] / maxAno * 100) + "%";
-      });
-      col.addEventListener("mouseenter", function () { showTooltip(bar, porAno[a] + " viagens em " + a); });
-      col.addEventListener("mouseleave", hideTooltip);
-    });
-  }
-
-  // ---------- ranking table ----------
-  var tbody = document.getElementById("tbody");
-  var buscaInput = document.getElementById("busca");
-  var emptyEl = document.getElementById("empty");
-  var limparBtn = document.getElementById("limpar-filtros");
-  var sortKey = "n_viagens";
-  var sortDir = "desc";
-  var expanded = null;
-
-  function destChips(destinosStr) {
-    if (!destinosStr) return "—";
-    var lista = destinosStr.split("||").filter(function (d) { return d.trim(); });
-    var uniq = [];
-    lista.forEach(function (d) { if (uniq.indexOf(d) === -1) uniq.push(d); });
-    var shown = uniq.slice(0, 3).map(function (d) {
-      return '<span class="chip">' + d + '</span>';
-    }).join("");
-    if (uniq.length > 3) {
-      shown += '<span class="chip more">+' + (uniq.length - 3) + '</span>';
-    }
-    return shown;
-  }
-
-  function detailTable(nome, viagensPorNomeAtual) {
-    var trips = (viagensPorNomeAtual[nome] || []).slice().sort(function (a, b) {
-      return (a.data_ida || "").localeCompare(b.data_ida || "");
-    });
-    var rows = trips.map(function (t) {
-      var periodo = t.data_ida ? fmtDate(t.data_ida) + (t.data_volta ? " – " + fmtDate(t.data_volta) : "") : "data não identificada";
-      var fonte = t.fonte_url ? '<a href="' + t.fonte_url + '" target="_blank" rel="noopener">DOU ↗</a>' : "—";
-      return "<tr>" +
-        '<td class="mono">' + periodo + "</td>" +
-        "<td>" + (t.destino || "—") + "</td>" +
-        "<td>" + (t.motivo ? t.motivo.slice(0, 90) + (t.motivo.length > 90 ? "…" : "") : "—") + "</td>" +
-        '<td><span class="onus-tag">' + (t.onus || "—") + "</span></td>" +
-        "<td>" + fonte + "</td>" +
-        "</tr>";
-    }).join("");
-    return '<table><thead><tr><th><button>Período</button></th><th><button>Destino</button></th><th><button>Motivo</button></th><th><button>Ônus</button></th><th><button>Fonte</button></th></tr></thead><tbody>' + rows + "</tbody></table>";
-  }
-
-  function render() {
-    expanded = null;
-
-    var viagensFiltradas = filtrarViagens(DATA.viagens, {
-      inicio: dataInicioInput.value || null,
-      fim: dataFimInput.value || null,
-      destino: buscaDestinoInput.value || null,
-      onus: filtroOnusSelect.value || null
-    });
-
-    var viagensPorNomeFiltrado = {};
-    viagensFiltradas.forEach(function (v) {
-      (viagensPorNomeFiltrado[v.nome] = viagensPorNomeFiltrado[v.nome] || []).push(v);
-    });
-
-    var termo = norm(buscaInput.value);
-    var rows = agregarPorPessoa(viagensFiltradas).filter(function (r) {
-      return norm(r.nome).indexOf(termo) !== -1;
-    });
-
+  function ordenarLinhas(rows, sortKey, sortDir) {
     rows.sort(function (a, b) {
       var av = a[sortKey], bv = b[sortKey];
       var cmp;
@@ -895,97 +906,399 @@
       else cmp = String(av || "").localeCompare(String(bv || ""));
       return sortDir === "asc" ? cmp : -cmp;
     });
-
-    tbody.innerHTML = "";
-    emptyEl.style.display = rows.length ? "none" : "block";
-
-    rows.forEach(function (r, i) {
-      var tr = document.createElement("tr");
-      tr.className = "row";
-      tr.tabIndex = 0;
-      tr.setAttribute("role", "button");
-      tr.setAttribute("aria-expanded", "false");
-      tr.innerHTML =
-        '<td class="rank mono">' + (i + 1) + "</td>" +
-        '<td class="nome"><span class="chevron">▸</span>' + r.nome + "</td>" +
-        '<td class="num mono">' + fmtInt.format(r.n_viagens) + "</td>" +
-        '<td class="num mono">' + fmtInt.format(r.dias_total) + "</td>" +
-        '<td class="mono">' + fmtDate(r.ultima_viagem) + "</td>" +
-        '<td class="dest">' + destChips(r.destinos) + "</td>";
-
-      var detailTr = document.createElement("tr");
-      detailTr.className = "detail-row hidden";
-      var td = document.createElement("td");
-      td.colSpan = 6;
-      var wrap = document.createElement("div");
-      wrap.className = "detail";
-      detailTr.appendChild(td);
-      td.appendChild(wrap);
-
-      function toggle() {
-        var isOpen = tr.getAttribute("aria-expanded") === "true";
-        if (expanded && expanded !== detailTr) expanded.classList.add("hidden");
-        if (expanded && expanded.prevRow) expanded.prevRow.setAttribute("aria-expanded", "false");
-        if (isOpen) {
-          detailTr.classList.add("hidden");
-          tr.setAttribute("aria-expanded", "false");
-          expanded = null;
-        } else {
-          if (!wrap.innerHTML) wrap.innerHTML = detailTable(r.nome, viagensPorNomeFiltrado);
-          detailTr.classList.remove("hidden");
-          tr.setAttribute("aria-expanded", "true");
-          detailTr.prevRow = tr;
-          expanded = detailTr;
-        }
-      }
-      tr.addEventListener("click", toggle);
-      tr.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
-      });
-
-      tbody.appendChild(tr);
-      tbody.appendChild(detailTr);
-    });
-
-    renderStats(calcularResumo(viagensFiltradas));
-    renderChartDestinos(calcularTopDestinos(viagensFiltradas, 10), viagensFiltradas.length);
-    renderChartAnos(calcularPorAno(viagensFiltradas));
   }
 
-  document.querySelectorAll("th[data-key]").forEach(function (th) {
-    th.querySelector("button").addEventListener("click", function () {
-      var key = th.getAttribute("data-key");
-      if (sortKey === key) {
-        sortDir = sortDir === "asc" ? "desc" : "asc";
-      } else {
-        sortKey = key;
-        sortDir = key === "nome" || key === "ultima_viagem" ? "asc" : "desc";
-      }
-      document.querySelectorAll("th[data-key]").forEach(function (t) {
-        t.removeAttribute("data-active");
-        t.removeAttribute("data-dir");
+  function ligarOrdenacao(theadEl, estado, render) {
+    theadEl.querySelectorAll("th[data-key]").forEach(function (th) {
+      th.querySelector("button").addEventListener("click", function () {
+        var key = th.getAttribute("data-key");
+        if (estado.sortKey === key) {
+          estado.sortDir = estado.sortDir === "asc" ? "desc" : "asc";
+        } else {
+          estado.sortKey = key;
+          estado.sortDir = key === "nome" || key === "ultima_viagem" ? "asc" : "desc";
+        }
+        theadEl.querySelectorAll("th[data-key]").forEach(function (t) {
+          t.removeAttribute("data-active");
+          t.removeAttribute("data-dir");
+        });
+        th.setAttribute("data-active", "");
+        th.setAttribute("data-dir", estado.sortDir);
+        th.querySelector(".arrow").textContent = estado.sortDir === "asc" ? "▴" : "▾";
+        render();
       });
-      th.setAttribute("data-active", "");
-      th.setAttribute("data-dir", sortDir);
-      th.querySelector(".arrow").textContent = sortDir === "asc" ? "▴" : "▾";
-      render();
     });
-  });
+  }
 
-  buscaInput.addEventListener("input", render);
-  buscaDestinoInput.addEventListener("input", render);
-  dataInicioInput.addEventListener("input", render);
-  dataFimInput.addEventListener("input", render);
-  filtroOnusSelect.addEventListener("change", render);
-  limparBtn.addEventListener("click", function () {
-    dataInicioInput.value = "";
-    dataFimInput.value = "";
-    buscaInput.value = "";
-    buscaDestinoInput.value = "";
-    filtroOnusSelect.value = "";
+  // ========================================================================
+  // Painel DOU (internacional, com onus/motivo/processo)
+  // ========================================================================
+  (function painelDou() {
+    var DATA = JSON.parse(document.getElementById("ranking-data-dou").textContent);
+
+    document.getElementById("dou-dl-periodo").textContent =
+      fmtDate(DATA.resumo.periodo_de) + " – " + fmtDate(DATA.resumo.periodo_ate);
+
+    var dataInicioInput = document.getElementById("dou-data-inicio");
+    var dataFimInput = document.getElementById("dou-data-fim");
+    var buscaDestinoInput = document.getElementById("dou-busca-destino");
+    var filtroOnusSelect = document.getElementById("dou-filtro-onus");
+    var buscaInput = document.getElementById("dou-busca");
+    var limparBtn = document.getElementById("dou-limpar-filtros");
+    var tbody = document.getElementById("dou-tbody");
+    var emptyEl = document.getElementById("dou-empty");
+    var statsEl = document.getElementById("dou-stats");
+    var destinosEl = document.getElementById("dou-chart-destinos");
+    var anosEl = document.getElementById("dou-chart-anos");
+    var thead = document.querySelector("#painel-dou thead");
+
+    if (DATA.resumo.periodo_de) { dataInicioInput.min = DATA.resumo.periodo_de; dataFimInput.min = DATA.resumo.periodo_de; }
+    if (DATA.resumo.periodo_ate) { dataInicioInput.max = DATA.resumo.periodo_ate; dataFimInput.max = DATA.resumo.periodo_ate; }
+
+    // Classifica o texto bruto de ônus (6 valores existentes na base) pela
+    // PRIMEIRA PALAVRA ("com"/"sem"), não pela string inteira — assim
+    // qualquer variante futura de "com ônus <o que for>" continua caindo
+    // em "com" sem precisar listar cada frase específica. Registros sem
+    // ônus informado (null) só aparecem em "todos".
+    function classificaOnus(onusBruto) {
+      if (!onusBruto) return null;
+      var p = onusBruto.trim().toLowerCase().split(/\s+/)[0];
+      if (p === "sem") return "sem";
+      if (p === "com") return "com";
+      return null;
+    }
+
+    function filtrarViagens(viagens, f) {
+      var termoDestino = f.destino ? norm(f.destino) : "";
+      return viagens.filter(function (v) {
+        if (f.inicio || f.fim) {
+          if (!v.data_ida) return false;
+          if (f.inicio && v.data_ida < f.inicio) return false;
+          if (f.fim && v.data_ida > f.fim) return false;
+        }
+        if (termoDestino && (!v.destino || norm(v.destino).indexOf(termoDestino) === -1)) return false;
+        if (f.onus && classificaOnus(v.onus) !== f.onus) return false;
+        return true;
+      });
+    }
+
+    function agregarPorPessoa(viagens) {
+      var porPessoa = {};
+      viagens.forEach(function (v) { (porPessoa[v.nome] = porPessoa[v.nome] || []).push(v); });
+      return Object.keys(porPessoa).map(function (nome) {
+        var vs = porPessoa[nome];
+        var datas = vs.map(function (v) { return v.data_ida; }).filter(Boolean).sort();
+        var destinos = [];
+        vs.forEach(function (v) { if (v.destino && destinos.indexOf(v.destino) === -1) destinos.push(v.destino); });
+        var dias = 0;
+        vs.forEach(function (v) { dias += (v.dias || 0); });
+        return {
+          nome: nome, n_viagens: vs.length, dias_total: dias,
+          primeira_viagem: datas.length ? datas[0] : null,
+          ultima_viagem: datas.length ? datas[datas.length - 1] : null,
+          destinos: destinos.join("||")
+        };
+      });
+    }
+
+    function calcularResumo(viagens) {
+      var datas = viagens.map(function (v) { return v.data_ida; }).filter(Boolean).sort();
+      var pessoas = {}; var totalDias = 0;
+      viagens.forEach(function (v) { pessoas[v.nome] = true; totalDias += (v.dias || 0); });
+      return {
+        total_viagens: viagens.length, total_pessoas: Object.keys(pessoas).length, total_dias: totalDias,
+        periodo_de: datas.length ? datas[0] : null, periodo_ate: datas.length ? datas[datas.length - 1] : null
+      };
+    }
+
+    function detailTable(nome, viagensPorNomeAtual) {
+      var trips = (viagensPorNomeAtual[nome] || []).slice().sort(function (a, b) {
+        return (a.data_ida || "").localeCompare(b.data_ida || "");
+      });
+      var rows = trips.map(function (t) {
+        var periodo = t.data_ida ? fmtDate(t.data_ida) + (t.data_volta ? " – " + fmtDate(t.data_volta) : "") : "data não identificada";
+        var fonte = t.fonte_url ? '<a href="' + t.fonte_url + '" target="_blank" rel="noopener">DOU ↗</a>' : "—";
+        return "<tr>" +
+          '<td class="mono">' + periodo + "</td>" +
+          "<td>" + (t.destino || "—") + "</td>" +
+          "<td>" + (t.motivo ? t.motivo.slice(0, 90) + (t.motivo.length > 90 ? "…" : "") : "—") + "</td>" +
+          '<td><span class="onus-tag">' + (t.onus || "—") + "</span></td>" +
+          "<td>" + fonte + "</td>" +
+          "</tr>";
+      }).join("");
+      return '<table><thead><tr><th><button>Período</button></th><th><button>Destino</button></th><th><button>Motivo</button></th><th><button>Ônus</button></th><th><button>Fonte</button></th></tr></thead><tbody>' + rows + "</tbody></table>";
+    }
+
+    var estado = { sortKey: "n_viagens", sortDir: "desc", expanded: null };
+
+    function render() {
+      estado.expanded = null;
+      var viagensFiltradas = filtrarViagens(DATA.viagens, {
+        inicio: dataInicioInput.value || null, fim: dataFimInput.value || null,
+        destino: buscaDestinoInput.value || null, onus: filtroOnusSelect.value || null
+      });
+      var viagensPorNomeFiltrado = {};
+      viagensFiltradas.forEach(function (v) { (viagensPorNomeFiltrado[v.nome] = viagensPorNomeFiltrado[v.nome] || []).push(v); });
+
+      var termo = norm(buscaInput.value);
+      var rows = agregarPorPessoa(viagensFiltradas).filter(function (r) { return norm(r.nome).indexOf(termo) !== -1; });
+      ordenarLinhas(rows, estado.sortKey, estado.sortDir);
+
+      tbody.innerHTML = "";
+      emptyEl.style.display = rows.length ? "none" : "block";
+
+      rows.forEach(function (r, i) {
+        var tr = document.createElement("tr");
+        tr.className = "row"; tr.tabIndex = 0; tr.setAttribute("role", "button"); tr.setAttribute("aria-expanded", "false");
+        tr.innerHTML =
+          '<td class="rank mono">' + (i + 1) + "</td>" +
+          '<td class="nome"><span class="chevron">▸</span>' + r.nome + "</td>" +
+          '<td class="num mono">' + fmtInt.format(r.n_viagens) + "</td>" +
+          '<td class="num mono">' + fmtInt.format(r.dias_total) + "</td>" +
+          '<td class="mono">' + fmtDate(r.ultima_viagem) + "</td>" +
+          '<td class="dest">' + destChips(r.destinos) + "</td>";
+
+        var detailTr = document.createElement("tr");
+        detailTr.className = "detail-row hidden";
+        var td = document.createElement("td"); td.colSpan = 6;
+        var wrap = document.createElement("div"); wrap.className = "detail";
+        detailTr.appendChild(td); td.appendChild(wrap);
+
+        function toggle() {
+          var isOpen = tr.getAttribute("aria-expanded") === "true";
+          if (estado.expanded && estado.expanded !== detailTr) estado.expanded.classList.add("hidden");
+          if (estado.expanded && estado.expanded.prevRow) estado.expanded.prevRow.setAttribute("aria-expanded", "false");
+          if (isOpen) {
+            detailTr.classList.add("hidden"); tr.setAttribute("aria-expanded", "false"); estado.expanded = null;
+          } else {
+            if (!wrap.innerHTML) wrap.innerHTML = detailTable(r.nome, viagensPorNomeFiltrado);
+            detailTr.classList.remove("hidden"); tr.setAttribute("aria-expanded", "true");
+            detailTr.prevRow = tr; estado.expanded = detailTr;
+          }
+        }
+        tr.addEventListener("click", toggle);
+        tr.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+
+        tbody.appendChild(tr); tbody.appendChild(detailTr);
+      });
+
+      var resumoF = calcularResumo(viagensFiltradas);
+      renderStatTiles(statsEl, [
+        ["Viagens autorizadas", fmtInt.format(resumoF.total_viagens), ""],
+        ["Servidores distintos", fmtInt.format(resumoF.total_pessoas), ""],
+        ["Dias no exterior", fmtInt.format(resumoF.total_dias), "dias, total"],
+        ["Período exibido", fmtAnoRange(resumoF.periodo_de, resumoF.periodo_ate), ""]
+      ]);
+      renderChartDestinos(destinosEl, calcularTopDestinos(viagensFiltradas, 10), viagensFiltradas.length);
+      renderChartAnos(anosEl, calcularPorAno(viagensFiltradas));
+    }
+
+    ligarOrdenacao(thead, estado, render);
+    buscaInput.addEventListener("input", render);
+    buscaDestinoInput.addEventListener("input", render);
+    dataInicioInput.addEventListener("input", render);
+    dataFimInput.addEventListener("input", render);
+    filtroOnusSelect.addEventListener("change", render);
+    limparBtn.addEventListener("click", function () {
+      dataInicioInput.value = ""; dataFimInput.value = ""; buscaInput.value = "";
+      buscaDestinoInput.value = ""; filtroOnusSelect.value = ""; render();
+    });
+
     render();
-  });
+  })();
 
-  render();
+  // ========================================================================
+  // Painel Portal da Transparência (nacional + internacional, com valores)
+  // ========================================================================
+  (function painelPortal() {
+    var DATA = JSON.parse(document.getElementById("ranking-data-portal").textContent);
+
+    document.getElementById("portal-dl-periodo").textContent =
+      fmtDate(DATA.resumo.periodo_de) + " – " + fmtDate(DATA.resumo.periodo_ate);
+
+    var dataInicioInput = document.getElementById("portal-data-inicio");
+    var dataFimInput = document.getElementById("portal-data-fim");
+    var buscaDestinoInput = document.getElementById("portal-busca-destino");
+    var filtroTipoSelect = document.getElementById("portal-filtro-tipo");
+    var buscaInput = document.getElementById("portal-busca");
+    var limparBtn = document.getElementById("portal-limpar-filtros");
+    var tbody = document.getElementById("portal-tbody");
+    var emptyEl = document.getElementById("portal-empty");
+    var statsEl = document.getElementById("portal-stats");
+    var destinosEl = document.getElementById("portal-chart-destinos");
+    var anosEl = document.getElementById("portal-chart-anos");
+    var thead = document.querySelector("#painel-portal thead");
+
+    if (DATA.resumo.periodo_de) { dataInicioInput.min = DATA.resumo.periodo_de; dataFimInput.min = DATA.resumo.periodo_de; }
+    if (DATA.resumo.periodo_ate) { dataInicioInput.max = DATA.resumo.periodo_ate; dataFimInput.max = DATA.resumo.periodo_ate; }
+
+    function filtrarViagens(viagens, f) {
+      var termoDestino = f.destino ? norm(f.destino) : "";
+      return viagens.filter(function (v) {
+        if (f.inicio || f.fim) {
+          if (!v.data_ida) return false;
+          if (f.inicio && v.data_ida < f.inicio) return false;
+          if (f.fim && v.data_ida > f.fim) return false;
+        }
+        if (termoDestino && (!v.destino || norm(v.destino).indexOf(termoDestino) === -1)) return false;
+        if (f.tipo && v.tipo_viagem !== f.tipo) return false;
+        return true;
+      });
+    }
+
+    function agregarPorPessoa(viagens) {
+      var porPessoa = {};
+      viagens.forEach(function (v) { (porPessoa[v.nome] = porPessoa[v.nome] || []).push(v); });
+      return Object.keys(porPessoa).map(function (nome) {
+        var vs = porPessoa[nome];
+        var datas = vs.map(function (v) { return v.data_ida; }).filter(Boolean).sort();
+        var destinos = [];
+        vs.forEach(function (v) { if (v.destino && destinos.indexOf(v.destino) === -1) destinos.push(v.destino); });
+        var dias = 0, valor = 0, nInternacionais = 0, nNacionais = 0;
+        vs.forEach(function (v) {
+          dias += (v.dias || 0);
+          valor += (v.valor_total || 0);
+          if (v.tipo_viagem === "Internacional") nInternacionais++; else nNacionais++;
+        });
+        return {
+          nome: nome, n_viagens: vs.length, n_nacionais: nNacionais, n_internacionais: nInternacionais,
+          dias_total: dias, valor_total: valor,
+          primeira_viagem: datas.length ? datas[0] : null,
+          ultima_viagem: datas.length ? datas[datas.length - 1] : null,
+          destinos: destinos.join("||")
+        };
+      });
+    }
+
+    function calcularResumo(viagens) {
+      var datas = viagens.map(function (v) { return v.data_ida; }).filter(Boolean).sort();
+      var pessoas = {}; var totalDias = 0, totalValor = 0, nInternacionais = 0, nNacionais = 0;
+      viagens.forEach(function (v) {
+        pessoas[v.nome] = true; totalDias += (v.dias || 0); totalValor += (v.valor_total || 0);
+        if (v.tipo_viagem === "Internacional") nInternacionais++; else nNacionais++;
+      });
+      return {
+        total_viagens: viagens.length, total_nacionais: nNacionais, total_internacionais: nInternacionais,
+        total_pessoas: Object.keys(pessoas).length, total_dias: totalDias, total_valor: totalValor,
+        periodo_de: datas.length ? datas[0] : null, periodo_ate: datas.length ? datas[datas.length - 1] : null
+      };
+    }
+
+    function detailTable(nome, viagensPorNomeAtual) {
+      var trips = (viagensPorNomeAtual[nome] || []).slice().sort(function (a, b) {
+        return (a.data_ida || "").localeCompare(b.data_ida || "");
+      });
+      var rows = trips.map(function (t) {
+        var periodo = t.data_ida ? fmtDate(t.data_ida) + (t.data_volta ? " – " + fmtDate(t.data_volta) : "") : "data não identificada";
+        var tipoClasse = t.tipo_viagem === "Internacional" ? "internacional" : "nacional";
+        return "<tr>" +
+          '<td class="mono">' + periodo + "</td>" +
+          '<td><span class="tipo-tag ' + tipoClasse + '">' + (t.tipo_viagem || "—") + "</span></td>" +
+          "<td>" + (t.destino || "—") + "</td>" +
+          "<td>" + (t.motivo ? t.motivo.slice(0, 90) + (t.motivo.length > 90 ? "…" : "") : "—") + "</td>" +
+          '<td class="num mono">' + (t.valor_total ? fmtMoeda.format(t.valor_total) : "—") + "</td>" +
+          "</tr>";
+      }).join("");
+      return '<table><thead><tr><th><button>Período</button></th><th><button>Tipo</button></th><th><button>Destino</button></th><th><button>Motivo</button></th><th class="num"><button>Valor</button></th></tr></thead><tbody>' + rows + "</tbody></table>";
+    }
+
+    var estado = { sortKey: "n_viagens", sortDir: "desc", expanded: null };
+
+    function render() {
+      estado.expanded = null;
+      var viagensFiltradas = filtrarViagens(DATA.viagens, {
+        inicio: dataInicioInput.value || null, fim: dataFimInput.value || null,
+        destino: buscaDestinoInput.value || null, tipo: filtroTipoSelect.value || null
+      });
+      var viagensPorNomeFiltrado = {};
+      viagensFiltradas.forEach(function (v) { (viagensPorNomeFiltrado[v.nome] = viagensPorNomeFiltrado[v.nome] || []).push(v); });
+
+      var termo = norm(buscaInput.value);
+      var rows = agregarPorPessoa(viagensFiltradas).filter(function (r) { return norm(r.nome).indexOf(termo) !== -1; });
+      ordenarLinhas(rows, estado.sortKey, estado.sortDir);
+
+      tbody.innerHTML = "";
+      emptyEl.style.display = rows.length ? "none" : "block";
+
+      rows.forEach(function (r, i) {
+        var tr = document.createElement("tr");
+        tr.className = "row"; tr.tabIndex = 0; tr.setAttribute("role", "button"); tr.setAttribute("aria-expanded", "false");
+        tr.innerHTML =
+          '<td class="rank mono">' + (i + 1) + "</td>" +
+          '<td class="nome"><span class="chevron">▸</span>' + r.nome + "</td>" +
+          '<td class="num mono">' + fmtInt.format(r.n_viagens) + "</td>" +
+          '<td class="num mono">' + fmtInt.format(r.n_internacionais) + "</td>" +
+          '<td class="num mono">' + fmtInt.format(r.dias_total) + "</td>" +
+          '<td class="num mono">' + fmtMoeda.format(r.valor_total) + "</td>" +
+          '<td class="mono">' + fmtDate(r.ultima_viagem) + "</td>" +
+          '<td class="dest">' + destChips(r.destinos) + "</td>";
+
+        var detailTr = document.createElement("tr");
+        detailTr.className = "detail-row hidden";
+        var td = document.createElement("td"); td.colSpan = 8;
+        var wrap = document.createElement("div"); wrap.className = "detail";
+        detailTr.appendChild(td); td.appendChild(wrap);
+
+        function toggle() {
+          var isOpen = tr.getAttribute("aria-expanded") === "true";
+          if (estado.expanded && estado.expanded !== detailTr) estado.expanded.classList.add("hidden");
+          if (estado.expanded && estado.expanded.prevRow) estado.expanded.prevRow.setAttribute("aria-expanded", "false");
+          if (isOpen) {
+            detailTr.classList.add("hidden"); tr.setAttribute("aria-expanded", "false"); estado.expanded = null;
+          } else {
+            if (!wrap.innerHTML) wrap.innerHTML = detailTable(r.nome, viagensPorNomeFiltrado);
+            detailTr.classList.remove("hidden"); tr.setAttribute("aria-expanded", "true");
+            detailTr.prevRow = tr; estado.expanded = detailTr;
+          }
+        }
+        tr.addEventListener("click", toggle);
+        tr.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+
+        tbody.appendChild(tr); tbody.appendChild(detailTr);
+      });
+
+      var resumoF = calcularResumo(viagensFiltradas);
+      renderStatTiles(statsEl, [
+        ["Viagens totais", fmtInt.format(resumoF.total_viagens), ""],
+        ["Nacionais", fmtInt.format(resumoF.total_nacionais), ""],
+        ["Internacionais", fmtInt.format(resumoF.total_internacionais), ""],
+        ["Servidores distintos", fmtInt.format(resumoF.total_pessoas), ""],
+        ["Valor total", fmtMoeda.format(resumoF.total_valor), ""]
+      ]);
+      renderChartDestinos(destinosEl, calcularTopDestinos(viagensFiltradas, 10), viagensFiltradas.length);
+      renderChartAnos(anosEl, calcularPorAno(viagensFiltradas));
+    }
+
+    ligarOrdenacao(thead, estado, render);
+    buscaInput.addEventListener("input", render);
+    buscaDestinoInput.addEventListener("input", render);
+    dataInicioInput.addEventListener("input", render);
+    dataFimInput.addEventListener("input", render);
+    filtroTipoSelect.addEventListener("change", render);
+    limparBtn.addEventListener("click", function () {
+      dataInicioInput.value = ""; dataFimInput.value = ""; buscaInput.value = "";
+      buscaDestinoInput.value = ""; filtroTipoSelect.value = ""; render();
+    });
+
+    render();
+  })();
+
+  // ========================================================================
+  // Troca de abas
+  // ========================================================================
+  var tabDou = document.getElementById("tab-dou");
+  var tabPortal = document.getElementById("tab-portal");
+  var painelDouEl = document.getElementById("painel-dou");
+  var painelPortalEl = document.getElementById("painel-portal");
+
+  function ativarAba(tab) {
+    var ehDou = tab === "dou";
+    tabDou.setAttribute("aria-selected", ehDou ? "true" : "false");
+    tabPortal.setAttribute("aria-selected", ehDou ? "false" : "true");
+    painelDouEl.classList.toggle("ativo", ehDou);
+    painelPortalEl.classList.toggle("ativo", !ehDou);
+  }
+  tabDou.addEventListener("click", function () { ativarAba("dou"); });
+  tabPortal.addEventListener("click", function () { ativarAba("portal"); });
 })();
 </script>

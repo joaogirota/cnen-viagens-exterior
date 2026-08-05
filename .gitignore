@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 disposable/
 .task_context/
+.env
 
 # dados raspados e gerados — grandes, reproduziveis via `viagens_cnen.cli`,
 # nao pertencem ao controle de versao
