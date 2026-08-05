@@ -201,7 +201,8 @@
     flex-wrap: wrap;
   }
   input[type="search"],
-  input[type="date"] {
+  input[type="date"],
+  select {
     background: var(--card);
     border: 1px solid var(--line-strong);
     border-radius: 8px;
@@ -210,13 +211,15 @@
     color: var(--ink);
     font-family: inherit;
   }
-  input[type="search"] { min-width: 15rem; }
+  input[type="search"] { min-width: 12rem; }
   input[type="date"] {
     font-variant-numeric: tabular-nums;
     color-scheme: light dark;
   }
+  select { cursor: pointer; }
   input[type="search"]:focus-visible,
-  input[type="date"]:focus-visible {
+  input[type="date"]:focus-visible,
+  select:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 1px;
   }
@@ -522,7 +525,7 @@
     <div class="section-head">
       <div>
         <h2 class="serif">Ranking de servidores</h2>
-        <p>Clique numa linha para ver as viagens individuais. Clique num cabeçalho para ordenar. O filtro de datas considera a data de ida de cada viagem.</p>
+        <p>Clique numa linha para ver as viagens individuais. Clique num cabeçalho para ordenar. Os filtros consideram a data de ida, o destino e o ônus de cada viagem, e são combináveis entre si.</p>
       </div>
       <div class="controls">
         <div class="filtro-datas">
@@ -532,6 +535,12 @@
           <input type="date" id="data-fim" aria-label="Viagens até esta data (data de ida)">
         </div>
         <input type="search" id="busca" placeholder="Buscar por nome…" aria-label="Buscar servidor por nome">
+        <input type="search" id="busca-destino" placeholder="Buscar por destino…" aria-label="Buscar por destino da viagem">
+        <select id="filtro-onus" aria-label="Filtrar por ônus da viagem">
+          <option value="">Ônus: todos</option>
+          <option value="com">Com ônus</option>
+          <option value="sem">Sem ônus</option>
+        </select>
         <button type="button" id="limpar-filtros" class="btn-limpar">Limpar filtros</button>
       </div>
     </div>
@@ -634,23 +643,49 @@
   }
   function hideTooltip() { tooltip.classList.remove("show"); }
 
-  // ---------- filtro de datas (considera data_ida de cada viagem) ----------
+  // ---------- filtros ao nível de viagem (data, destino, ônus) ----------
   var dataInicioInput = document.getElementById("data-inicio");
   var dataFimInput = document.getElementById("data-fim");
+  var buscaDestinoInput = document.getElementById("busca-destino");
+  var filtroOnusSelect = document.getElementById("filtro-onus");
   if (DATA.resumo.periodo_de) dataInicioInput.min = DATA.resumo.periodo_de;
   if (DATA.resumo.periodo_ate) dataInicioInput.max = DATA.resumo.periodo_ate;
   if (DATA.resumo.periodo_de) dataFimInput.min = DATA.resumo.periodo_de;
   if (DATA.resumo.periodo_ate) dataFimInput.max = DATA.resumo.periodo_ate;
 
-  function filtrarViagensPorData(viagens, inicio, fim) {
-    if (!inicio && !fim) return viagens;
+  // Classifica o texto bruto de ônus ("com ônus limitado", "com ônus para
+  // a CNEN", "com ônus para CNEN", "com ônus", "sem ônus" — os únicos 6
+  // valores existentes na base, incluindo null) em só duas categorias.
+  // Regra: olha a PRIMEIRA PALAVRA do texto ("com"/"sem"), não a string
+  // inteira — assim qualquer variante futura de "com ônus <o que for>"
+  // continua caindo em "com" sem precisar listar cada frase específica.
+  // Registros sem ônus informado (null) não casam com nenhuma das duas
+  // categorias — só aparecem quando o filtro está em "todos".
+  function classificaOnus(onusBruto) {
+    if (!onusBruto) return null;
+    var primeiraPalavra = onusBruto.trim().toLowerCase().split(/\s+/)[0];
+    if (primeiraPalavra === "sem") return "sem";
+    if (primeiraPalavra === "com") return "com";
+    return null;
+  }
+
+  function filtrarViagens(viagens, filtros) {
+    var termoDestino = filtros.destino ? norm(filtros.destino) : "";
     return viagens.filter(function (v) {
-      // Formato do input (YYYY-MM-DD) e de v.data_ida sao ambos ISO, entao
-      // comparacao de string equivale a comparacao de data — sem precisar
-      // de Date() nem se preocupar com fuso horario.
-      if (!v.data_ida) return false;
-      if (inicio && v.data_ida < inicio) return false;
-      if (fim && v.data_ida > fim) return false;
+      // Formato do input de data (YYYY-MM-DD) e de v.data_ida sao ambos
+      // ISO, entao comparacao de string equivale a comparacao de data —
+      // sem precisar de Date() nem se preocupar com fuso horario.
+      if (filtros.inicio || filtros.fim) {
+        if (!v.data_ida) return false;
+        if (filtros.inicio && v.data_ida < filtros.inicio) return false;
+        if (filtros.fim && v.data_ida > filtros.fim) return false;
+      }
+      if (termoDestino) {
+        if (!v.destino || norm(v.destino).indexOf(termoDestino) === -1) return false;
+      }
+      if (filtros.onus) {
+        if (classificaOnus(v.onus) !== filtros.onus) return false;
+      }
       return true;
     });
   }
@@ -836,9 +871,12 @@
   function render() {
     expanded = null;
 
-    var inicio = dataInicioInput.value || null;
-    var fim = dataFimInput.value || null;
-    var viagensFiltradas = filtrarViagensPorData(DATA.viagens, inicio, fim);
+    var viagensFiltradas = filtrarViagens(DATA.viagens, {
+      inicio: dataInicioInput.value || null,
+      fim: dataFimInput.value || null,
+      destino: buscaDestinoInput.value || null,
+      onus: filtroOnusSelect.value || null
+    });
 
     var viagensPorNomeFiltrado = {};
     viagensFiltradas.forEach(function (v) {
@@ -935,12 +973,16 @@
   });
 
   buscaInput.addEventListener("input", render);
+  buscaDestinoInput.addEventListener("input", render);
   dataInicioInput.addEventListener("input", render);
   dataFimInput.addEventListener("input", render);
+  filtroOnusSelect.addEventListener("change", render);
   limparBtn.addEventListener("click", function () {
     dataInicioInput.value = "";
     dataFimInput.value = "";
     buscaInput.value = "";
+    buscaDestinoInput.value = "";
+    filtroOnusSelect.value = "";
     render();
   });
 

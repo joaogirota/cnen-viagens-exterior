@@ -17,8 +17,9 @@ python -m viagens_cnen.gerar_dashboard      # gera dist/dashboard.html
 ```
 
 O dashboard gerado em `dist/dashboard.html` é publicado manualmente como
-Artifact — não há atualização automática agendada. O dashboard tem filtro
-por nome e por intervalo de data (data de ida da viagem), combináveis, que
+Artifact — não há atualização automática agendada. O dashboard tem filtros
+combináveis de nome, intervalo de data (data de ida), destino (busca
+parcial, sem diferenciar maiúsculas/acentos) e ônus (todos/com/sem), que
 recalculam ranking, indicadores e gráficos em tempo real no navegador.
 
 ## Estrutura
@@ -33,6 +34,7 @@ recalculam ranking, indicadores e gráficos em tempo real no navegador.
 
 Detalhes de como os dados são coletados, o formato real dos despachos e os
 bugs corrigidos ao longo do desenvolvimento estão documentados em
-`dev_documentation/2026-08-04-ranking-viagens-exterior-cnen.md`; o filtro
-por intervalo de datas está documentado em
-`dev_documentation/2026-08-05-filtro-intervalo-datas.md`.
+`dev_documentation/2026-08-04-ranking-viagens-exterior-cnen.md`; os filtros
+do dashboard (data, destino, ônus) estão documentados em
+`dev_documentation/2026-08-05-filtro-intervalo-datas.md` e
+`dev_documentation/2026-08-05-filtros-onus-destino.md`.
