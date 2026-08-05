@@ -10,6 +10,9 @@ viagens a serviço, a partir de duas fontes públicas independentes:
   (diárias, passagens).
 
 O dashboard mostra as duas fontes em abas separadas (não são misturadas).
+Usa a identidade visual institucional da CNEN (azul-marinho `#172842`,
+laranja `#ff5f15`, tipografia Poppins e logo oficiais — ver
+`dev_documentation/2026-08-05-identidade-visual-cnen.md`).
 
 **Dashboard publicado:** https://joaogirota.github.io/cnen-viagens-exterior/
 
@@ -68,3 +71,4 @@ bugs corrigidos ao longo do desenvolvimento estão documentados em
 - `2026-08-05-filtro-intervalo-datas.md`, `2026-08-05-filtros-onus-destino.md` — filtros do dashboard.
 - `2026-08-05-deploy-github-pages.md` — publicação no GitHub Pages.
 - `2026-08-05-portal-transparencia-nacional-internacional.md` — fonte Portal da Transparência e a aba nova.
+- `2026-08-05-identidade-visual-cnen.md` — reformulação visual com a identidade institucional da CNEN.

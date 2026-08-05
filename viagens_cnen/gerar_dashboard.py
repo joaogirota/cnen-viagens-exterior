@@ -13,7 +13,16 @@ RAIZ = Path(__file__).resolve().parent.parent
 TEMPLATE = RAIZ / "viagens_cnen" / "dashboard_template.html"
 DADOS_DOU = RAIZ / "data" / "ranking.json"
 DADOS_PORTAL = RAIZ / "data" / "ranking_portal.json"
-FONTE_WOFF2 = RAIZ / "assets" / "newsreader-variable.woff2"
+FONTES_POPPINS = {
+    "__FONT_B64_400__": RAIZ / "assets" / "poppins-400.woff2",
+    "__FONT_B64_500__": RAIZ / "assets" / "poppins-500.woff2",
+    "__FONT_B64_600__": RAIZ / "assets" / "poppins-600.woff2",
+    "__FONT_B64_700__": RAIZ / "assets" / "poppins-700.woff2",
+}
+LOGOS_CNEN = {
+    "__LOGO_CLARO_B64__": RAIZ / "assets" / "cnen_oficial" / "cnen-logo-claro.png",
+    "__LOGO_ESCURO_B64__": RAIZ / "assets" / "cnen_oficial" / "cnen-logo-escuro.png",
+}
 SAIDA = RAIZ / "dist" / "dashboard.html"
 
 
@@ -27,11 +36,13 @@ def gerar() -> Path:
     template = TEMPLATE.read_text(encoding="utf-8")
     dados_dou = json.loads(DADOS_DOU.read_text(encoding="utf-8"))
     dados_portal = json.loads(DADOS_PORTAL.read_text(encoding="utf-8"))
-    font_b64_str = base64.b64encode(FONTE_WOFF2.read_bytes()).decode("ascii")
 
     gerado_em = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
 
-    html = template.replace("__FONT_B64__", font_b64_str)
+    html = template
+    for placeholder, caminho in {**FONTES_POPPINS, **LOGOS_CNEN}.items():
+        b64_str = base64.b64encode(caminho.read_bytes()).decode("ascii")
+        html = html.replace(placeholder, b64_str)
     html = html.replace("__DATA_JSON__", _json_seguro_para_script(dados_dou))
     html = html.replace("__DATA_PORTAL_JSON__", _json_seguro_para_script(dados_portal))
     html = html.replace("__GERADO_EM__", gerado_em)

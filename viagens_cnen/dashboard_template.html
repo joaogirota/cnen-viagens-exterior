@@ -1,79 +1,111 @@
 <title>Viagens de servidores — CNEN</title>
 <style>
+  /* Poppins é a tipografia oficial da assinatura CNEN (Manual da Marca CNEN
+     2025 v1.0, seção "Tipografia", p.15: "A nova tipografia da assinatura
+     foi escolhida... A Poppins Medium, com seus traços arredondados..."). */
   @font-face {
-    font-family: 'Newsreader';
-    font-weight: 400 700;
+    font-family: 'Poppins';
+    font-weight: 400;
     font-style: normal;
     font-display: swap;
-    src: url(data:font/woff2;base64,__FONT_B64__) format('woff2-variations');
+    src: url(data:font/woff2;base64,__FONT_B64_400__) format('woff2');
+  }
+  @font-face {
+    font-family: 'Poppins';
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    src: url(data:font/woff2;base64,__FONT_B64_500__) format('woff2');
+  }
+  @font-face {
+    font-family: 'Poppins';
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    src: url(data:font/woff2;base64,__FONT_B64_600__) format('woff2');
+  }
+  @font-face {
+    font-family: 'Poppins';
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    src: url(data:font/woff2;base64,__FONT_B64_700__) format('woff2');
   }
 
+  /* Paleta institucional CNEN — azul-marinho #172842 e laranja #ff5f15,
+     extraídos do Manual da Marca CNEN 2025 v1.0 (p.11 "Identidade
+     cromática": Pantone 2767C / RGB 23,40,66 / HEX #172842; e Pantone 165C
+     / RGB 255,95,21 / HEX #ff5f15). --accent é uma variante mais escura do
+     laranja da marca (o laranja puro não passa em contraste AA de texto
+     sobre fundo claro — ~2.7:1); --accent-bar mantém o laranja da marca
+     puro para uso decorativo/gráfico, onde 3:1 basta. Ver dev_documentation
+     para a comparação completa de contraste. */
   :root {
-    --paper: #eef1f3;
+    --paper: #eef1f5;
     --card: #ffffff;
-    --card-2: #f6f7f8;
-    --ink: #171b21;
-    --ink-2: #4b5563;
-    --ink-3: #667180;
-    --line: rgba(23, 27, 33, 0.13);
-    --line-strong: rgba(23, 27, 33, 0.28);
-    --accent: #7d5814;
-    --accent-soft: #f1e3c6;
-    --accent-bar: #93691a;
-    --good: #1f7a4d;
-    --good-soft: #dcefe3;
-    --shadow: 0 1px 2px rgba(23, 27, 33, 0.05), 0 10px 28px -16px rgba(23, 27, 33, 0.22);
+    --card-2: #e6ebf2;
+    --ink: #172842;
+    --ink-2: #46536b;
+    --ink-3: #76839b;
+    --line: rgba(23, 40, 66, 0.14);
+    --line-strong: rgba(23, 40, 66, 0.30);
+    --accent: #af3f0b;
+    --accent-soft: rgba(255, 95, 21, 0.13);
+    --accent-bar: #ff5f15;
+    --navy-accent: #24447a;
+    --navy-soft: rgba(23, 40, 66, 0.08);
+    --shadow: 0 1px 2px rgba(23, 40, 66, 0.06), 0 10px 28px -16px rgba(23, 40, 66, 0.24);
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper: #10141b;
-      --card: #171c26;
-      --card-2: #1d222d;
-      --ink: #eef1f3;
-      --ink-2: #a7b0bb;
-      --ink-3: #88919c;
-      --line: rgba(238, 241, 243, 0.13);
-      --line-strong: rgba(238, 241, 243, 0.3);
-      --accent: #e0ab4c;
-      --accent-soft: rgba(224, 171, 76, 0.14);
-      --accent-bar: #dba847;
-      --good: #4cbf85;
-      --good-soft: rgba(76, 191, 133, 0.14);
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -16px rgba(0, 0, 0, 0.6);
+      --paper: #0c1420;
+      --card: #172842;
+      --card-2: #1f3252;
+      --ink: #eef1f5;
+      --ink-2: #aab6c9;
+      --ink-3: #8391a8;
+      --line: rgba(238, 241, 245, 0.14);
+      --line-strong: rgba(238, 241, 245, 0.30);
+      --accent: #ff7a3d;
+      --accent-soft: rgba(255, 122, 61, 0.16);
+      --accent-bar: #ff7a3d;
+      --navy-accent: #a9c4ea;
+      --navy-soft: rgba(238, 241, 245, 0.09);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -16px rgba(0, 0, 0, 0.65);
     }
   }
   :root[data-theme="dark"] {
-    --paper: #10141b;
-    --card: #171c26;
-    --card-2: #1d222d;
-    --ink: #eef1f3;
-    --ink-2: #a7b0bb;
-    --ink-3: #88919c;
-    --line: rgba(238, 241, 243, 0.13);
-    --line-strong: rgba(238, 241, 243, 0.3);
-    --accent: #e0ab4c;
-    --accent-soft: rgba(224, 171, 76, 0.14);
-    --accent-bar: #dba847;
-    --good: #4cbf85;
-    --good-soft: rgba(76, 191, 133, 0.14);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -16px rgba(0, 0, 0, 0.6);
+    --paper: #0c1420;
+    --card: #172842;
+    --card-2: #1f3252;
+    --ink: #eef1f5;
+    --ink-2: #aab6c9;
+    --ink-3: #8391a8;
+    --line: rgba(238, 241, 245, 0.14);
+    --line-strong: rgba(238, 241, 245, 0.30);
+    --accent: #ff7a3d;
+    --accent-soft: rgba(255, 122, 61, 0.16);
+    --accent-bar: #ff7a3d;
+    --navy-accent: #a9c4ea;
+    --navy-soft: rgba(238, 241, 245, 0.09);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -16px rgba(0, 0, 0, 0.65);
   }
   :root[data-theme="light"] {
-    --paper: #eef1f3;
+    --paper: #eef1f5;
     --card: #ffffff;
-    --card-2: #f6f7f8;
-    --ink: #171b21;
-    --ink-2: #4b5563;
-    --ink-3: #667180;
-    --line: rgba(23, 27, 33, 0.13);
-    --line-strong: rgba(23, 27, 33, 0.28);
-    --accent: #7d5814;
-    --accent-soft: #f1e3c6;
-    --accent-bar: #93691a;
-    --good: #1f7a4d;
-    --good-soft: #dcefe3;
-    --shadow: 0 1px 2px rgba(23, 27, 33, 0.05), 0 10px 28px -16px rgba(23, 27, 33, 0.22);
+    --card-2: #e6ebf2;
+    --ink: #172842;
+    --ink-2: #46536b;
+    --ink-3: #76839b;
+    --line: rgba(23, 40, 66, 0.14);
+    --line-strong: rgba(23, 40, 66, 0.30);
+    --accent: #af3f0b;
+    --accent-soft: rgba(255, 95, 21, 0.13);
+    --accent-bar: #ff5f15;
+    --navy-accent: #24447a;
+    --navy-soft: rgba(23, 40, 66, 0.08);
+    --shadow: 0 1px 2px rgba(23, 40, 66, 0.06), 0 10px 28px -16px rgba(23, 40, 66, 0.24);
   }
 
   * { box-sizing: border-box; }
@@ -82,15 +114,15 @@
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 16px;
     line-height: 1.5;
   }
   ::selection { background: var(--accent-soft); }
 
-  .serif {
-    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
-    font-optical-sizing: auto;
+  .brand {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 600;
   }
   .mono {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -114,13 +146,31 @@
 
   /* ---------- masthead ---------- */
   header.masthead {
-    border-bottom: 3px double var(--line-strong);
+    border-bottom: 3px solid var(--accent-bar);
     padding-bottom: 1.25rem;
     margin-bottom: 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 1rem;
   }
+  .masthead-brand {
+    display: flex;
+    align-items: center;
+  }
+  .masthead-logo {
+    display: block;
+    height: 42px;
+    width: auto;
+  }
+  .masthead-logo-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .masthead-logo-light { display: none; }
+    .masthead-logo-dark { display: block; }
+  }
+  :root[data-theme="dark"] .masthead-logo-light { display: none; }
+  :root[data-theme="dark"] .masthead-logo-dark { display: block; }
+  :root[data-theme="light"] .masthead-logo-light { display: block; }
+  :root[data-theme="light"] .masthead-logo-dark { display: none; }
   h1 {
     margin: 0.35rem 0 0;
     font-weight: 600;
@@ -348,7 +398,7 @@
     width: 2.5rem;
   }
   td.nome {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 1rem;
     font-weight: 500;
     white-space: nowrap;
@@ -407,7 +457,7 @@
     display: inline-block;
   }
   .tipo-tag.internacional { color: var(--accent); background: var(--accent-soft); }
-  .tipo-tag.nacional { color: var(--good); background: var(--good-soft); }
+  .tipo-tag.nacional { color: var(--navy-accent); background: var(--navy-soft); }
 
   .empty-state {
     padding: 2.5rem;
@@ -557,9 +607,13 @@
 
 <div class="page">
   <header class="masthead">
+    <div class="masthead-brand">
+      <img class="masthead-logo masthead-logo-light" src="data:image/png;base64,__LOGO_CLARO_B64__" alt="CNEN — Comissão Nacional de Energia Nuclear" />
+      <img class="masthead-logo masthead-logo-dark" src="data:image/png;base64,__LOGO_ESCURO_B64__" alt="CNEN — Comissão Nacional de Energia Nuclear" />
+    </div>
     <div>
       <span class="eyebrow">Dados abertos · Governo Federal</span>
-      <h1 class="serif">Viagens de servidores &mdash; CNEN</h1>
+      <h1 class="brand">Viagens de servidores &mdash; CNEN</h1>
       <p class="subtitle">Rankings de servidores da Comissão Nacional de Energia Nuclear em viagens a serviço, a partir de duas fontes públicas oficiais independentes: o Diário Oficial da União e o Portal da Transparência.</p>
     </div>
     <div class="dateline">
@@ -591,7 +645,7 @@
     <section>
       <div class="section-head">
         <div>
-          <h2 class="serif">Ranking de servidores</h2>
+          <h2 class="brand">Ranking de servidores</h2>
           <p>Clique numa linha para ver as viagens individuais. Clique num cabeçalho para ordenar. Os filtros consideram a data de ida, o destino e o ônus de cada viagem, e são combináveis entre si.</p>
         </div>
         <div class="controls">
@@ -632,7 +686,7 @@
     <section>
       <div class="section-head">
         <div>
-          <h2 class="serif">Panorama geral</h2>
+          <h2 class="brand">Panorama geral</h2>
           <p>Destinos mais frequentes e volume de viagens ao longo do tempo.</p>
         </div>
       </div>
@@ -651,7 +705,7 @@
     </section>
 
     <footer>
-      <h2 class="serif">Como esses dados foram obtidos</h2>
+      <h2 class="brand">Como esses dados foram obtidos</h2>
       <div class="cols">
         <div>
           <p><strong>Fonte.</strong> Busca pública do Diário Oficial da União em <code>in.gov.br</code>, restrita a atos que mencionam a Comissão Nacional de Energia Nuclear.</p>
@@ -681,7 +735,7 @@
     <section>
       <div class="section-head">
         <div>
-          <h2 class="serif">Ranking de servidores</h2>
+          <h2 class="brand">Ranking de servidores</h2>
           <p>Clique numa linha para ver as viagens individuais. Clique num cabeçalho para ordenar. Os filtros consideram a data de ida, o destino e o tipo (nacional/internacional) de cada viagem, e são combináveis entre si.</p>
         </div>
         <div class="controls">
@@ -724,7 +778,7 @@
     <section>
       <div class="section-head">
         <div>
-          <h2 class="serif">Panorama geral</h2>
+          <h2 class="brand">Panorama geral</h2>
           <p>Destinos mais frequentes e volume de viagens ao longo do tempo (nacionais + internacionais).</p>
         </div>
       </div>
@@ -743,7 +797,7 @@
     </section>
 
     <footer>
-      <h2 class="serif">Como esses dados foram obtidos</h2>
+      <h2 class="brand">Como esses dados foram obtidos</h2>
       <div class="cols">
         <div>
           <p><strong>Fonte.</strong> Download em massa (CSV, público, sem necessidade de chave de API) do Portal da Transparência, filtrado para viagens cujo órgão solicitante é a Comissão Nacional de Energia Nuclear.</p>
@@ -808,7 +862,7 @@
       var div = document.createElement("div");
       div.className = "stat";
       div.innerHTML = '<span class="eyebrow">' + s[0] + '</span>' +
-        '<span class="value serif mono">' + s[1] + (s[2] ? ' <span class="unit">' + s[2] + '</span>' : '') + '</span>';
+        '<span class="value brand mono">' + s[1] + (s[2] ? ' <span class="unit">' + s[2] + '</span>' : '') + '</span>';
       containerEl.appendChild(div);
     });
   }
