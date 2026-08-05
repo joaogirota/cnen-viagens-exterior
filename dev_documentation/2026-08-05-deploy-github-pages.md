@@ -18,21 +18,41 @@ atualização que o usuário quiser publicar.
 Pedido do usuário: publicar o dashboard num lugar gratuito e com URL
 própria, fora do Claude. GitHub Pages foi escolhido porque:
 - É gratuito, sem limite de tempo, sem cartão de crédito.
-- O usuário já tinha `gh` (GitHub CLI) autenticado nesta máquina — nenhuma
-  conta nova precisou ser criada.
+- O usuário já tinha `gh` (GitHub CLI) autenticado nesta máquina.
 - O dashboard é um único HTML autocontido (CSS, fonte em base64, JS e os
   dados da base embutidos como JSON) — não precisa de build step nem de
   servidor, exatamente o que o Pages serve bem.
 
-O repositório (`jgirota/cnen-viagens-exterior` no GitHub) é **privado**,
-por escolha do usuário — o código do raspador fica visível só para ele. O
-*site* publicado pelo Pages é público de qualquer forma (assim que o Pages
-funciona), mas isso é só o HTML final, não o código-fonte.
+## Conta e repositório
+
+O repositório é **público**, em **`joaogirota/cnen-viagens-exterior`**.
+
+Histórico da decisão (relevante se precisar mexer de novo):
+- Primeiro o repositório foi criado como **privado** na conta `jgirota`
+  (a que já estava autenticada por padrão na máquina).
+- GitHub Pages grátis **não funciona em repositório privado** — só em
+  planos pagos (Pro/Team/Enterprise). Isso só foi descoberto na hora de
+  ativar o Pages (`gh api .../pages` devolveu 422 "Your current plan does
+  not support GitHub Pages for this repository").
+- O usuário preferia usar a conta `joaogirota`, não `jgirota` — autenticou
+  a segunda conta via `gh auth login` e trocou a ativa com `gh auth switch`.
+- Repositório antigo em `jgirota/cnen-viagens-exterior` foi deletado
+  (precisou de `gh auth refresh -h github.com -s delete_repo`, escopo que
+  não vem por padrão) e recriado como **público** em `joaogirota`.
+- **Importante:** `gh auth switch` só troca a conta usada pelos comandos
+  `gh` (ex.: `gh repo create`); as operações `git push`/`pull` via HTTPS
+  usam um credential helper separado que não atualiza sozinho — foi
+  preciso rodar `gh auth setup-git` depois de trocar de conta, senão o
+  `git push` continuava autenticando como a conta antiga e falhava com 403
+  "Permission denied".
+
+Se precisar trocar de conta de novo: `gh auth switch -h github.com -u <conta>`
+seguido de `gh auth setup-git` antes de qualquer `git push`/`pull`.
 
 ## Como atualizar o site publicado
 
 Depois de rodar `atualizar` + `exportar-json` + `gerar_dashboard` (ver
-READMEs anteriores), para levar a atualização ao GitHub Pages:
+dev_documentation anteriores), para levar a atualização ao GitHub Pages:
 
 ```bash
 cd /home/ubuntu/src/Joao/cnen-viagens-exterior
@@ -42,11 +62,12 @@ git commit -m "chore: atualizar dashboard publicado"
 git push origin main
 ```
 
-O Pages redeploya automaticamente em ~1 minuto após o push em `main`.
+O Pages redeploya automaticamente em cerca de 1 minuto após o push em
+`main`.
 
 ## URL
 
-https://jgirota.github.io/cnen-viagens-exterior/
+https://joaogirota.github.io/cnen-viagens-exterior/
 
 ## Rollback
 
